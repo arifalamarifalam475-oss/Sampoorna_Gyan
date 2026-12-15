@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c2d61"/><stop offset="1" stop-color="#2674d2"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#g)"/>
+<circle cx="256" cy="205" r="145" fill="#ffffff" opacity=".08"/>
+<path d="M93 280 Q174 238 256 285 Q338 238 419 280 L419 390 Q338 348 256 395 Q174 348 93 390Z" fill="#f8fbff" stroke="#b9dcff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M256 286V394" stroke="#6ba9ed" stroke-width="10"/>
+<path d="M140 306 Q192 292 230 315 M140 339 Q192 325 230 348 M282 315 Q330 292 372 306 M282 348 Q330 325 372 339" fill="none" stroke="#79aee8" stroke-width="9" stroke-linecap="round"/>
+<path d="M139 175 L256 115 L373 175 L256 234Z" fill="#ffd84d" stroke="#fff2ad" stroke-width="9" stroke-linejoin="round"/>
+<path d="M184 198V244 Q256 285 328 244V198" fill="none" stroke="#fff2ad" stroke-width="11"/>
+<path d="M373 175V237" stroke="#fff2ad" stroke-width="9" stroke-linecap="round"/><circle cx="373" cy="249" r="12" fill="#ffd84d"/>
+<text x="256" y="462" text-anchor="middle" font-size="43" font-weight="bold" fill="white" font-family="sans-serif">संपूर्ण ज्ञान</text>
+</svg>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b78">
+<meta name="description" content="संपूर्ण ज्ञान — कक्षा 6 से 12 और प्रतियोगी परीक्षाओं की तैयारी, नोट्स और प्रश्न बैंक।">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>संपूर्ण ज्ञान</title>
+<style>
+:root{--blue:#123b78;--blue2:#2366c2;--bg:#f3f6fc;--card:#fff;--ink:#17243a;--muted:#68758a;--line:#dce5f1;--red:#b42318;--green:#16834e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(130deg,#0e2d5b,#2465ba);color:white;padding:16px max(16px,calc((100% - 1080px)/2));position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #10294d22}
+.brand{display:flex;align-items:center;gap:11px}.brand img{width:48px;height:48px;border-radius:13px}.brand h1{font-size:23px;margin:0}.brand p{font-size:12px;margin:2px 0 0;color:#dbe9ff}
+main{max-width:1080px;margin:auto;padding:14px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}
+textarea{resize:vertical;min-height:115px}button,.filebutton{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:white;font:inherit;cursor:pointer}
+button.secondary,.filebutton.secondary{background:#e9eff8;color:var(--blue)}button.danger{background:#fff0ef;color:var(--red)}button.small{padding:7px 10px;font-size:13px}
+button:focus,input:focus,textarea:focus,select:focus{outline:2px solid #8ab5ee;outline-offset:1px}
+.search{flex:1;min-width:180px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;color:var(--ink);min-height:95px;box-shadow:0 2px 7px #152f5510}
+.tile strong{display:block;font-size:16px}.tile span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}
+h2{font-size:19px;margin:3px 0 10px}h3{font-size:16px;margin:7px 0}.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:14px;font-weight:650;margin:10px 0 5px}
+.entry{border:1px solid var(--line);border-radius:11px;padding:12px;margin:10px 0;background:white}
+.entry p{white-space:pre-wrap;line-height:1.6;margin:6px 0}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.hidden{display:none!important}.pill{display:inline-block;background:#eaf1fb;color:var(--blue);padding:4px 9px;border-radius:20px;font-size:12px}
+.notice{background:#fff8e8;border:1px solid #f0dfb3;border-radius:10px;padding:10px;font-size:13px;color:#6b531c;line-height:1.5}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 9px}.tabs button{white-space:nowrap}
+footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:10px 16px;border-radius:22px;display:none;z-index:10;max-width:90%}
+#installBanner{display:none}
+@media(max-width:520px){.brand h1{font-size:21px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:12px}.toolbar button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="brand">
+<img src="./icons/icon.svg" alt="संपूर्ण ज्ञान लोगो">
+<div><h1>संपूर्ण ज्ञान</h1><p>SAMPOORNA GYAN · सीखें • तैयारी करें • आगे बढ़ें</p></div>
+</div></header>
+<main>
+<div id="installBanner" class="panel">
+<div class="row"><div><b>📲 संपूर्ण ज्ञान इंस्टॉल करें</b><div class="muted">मोबाइल की होम स्क्रीन पर ऐप रखें।</div></div><button class="fit" id="installBtn">इंस्टॉल करें</button></div>
+</div>
+<div class="toolbar">
+<input id="globalSearch" class="search" placeholder="🔎 पूरे ऐप में विषय या नोट्स खोजें">
+<button class="secondary" onclick="goHome()">होम</button>
+<button class="secondary" onclick="exportBackup()">बैकअप</button>
+<label class="filebutton secondary" style="margin:0">बैकअप खोलें<input id="importFile" type="file" accept=".json,application/json" hidden></label>
+</div>
+<section id="homeView">
+<div class="panel">
+<h2>📚 अध्ययन विभाग</h2>
+<p class="muted">विभाग खोलें और अपनी सामग्री जोड़ें। हर विषय में नए अध्याय, प्रश्न-उत्तर, फॉर्मूले और नोट्स सेव कर सकते हैं।</p>
+<div class="grid" id="categoryGrid"></div>
+<p class="muted" id="categoryCount"></p>
+</div>
+<div class="panel">
+<h2>➕ नया विभाग बनाएँ</h2>
+<div class="row"><input id="newCategoryName" placeholder="जैसे: यूपी पुलिस, कंप्यूटर, करेंट अफेयर्स"><button class="fit" id="addCategoryBtn">विभाग जोड़ें</button></div>
+</div>
+<div class="panel">
+<h2>📝 मेरी सभी सामग्री</h2>
+<p class="muted">अपने सेव किए गए नोट्स, प्रश्न और फॉर्मूले एक साथ देखें।</p>
+<button id="allNotesBtn">सभी नोट्स देखें</button>
+</div>
+<div class="notice">आपकी सामग्री इस डिवाइस के ब्राउज़र में सेव होती है। डेटा सुरक्षित रखने के लिए समय-समय पर बैकअप डाउनलोड करें। ऐप ऑफलाइन भी खुल सकता है; पहली बार खोलने के लिए इंटरनेट चाहिए।</div>
+</section>
+<section id="categoryView" class="hidden">
+<div class="row">
+<div><span class="pill">अध्ययन विभाग</span><h2 id="currentCategoryName"></h2></div>
+<div class="row fit"><button class="secondary small" id="renameBtn">नाम बदलें</button><button class="danger small" id="removeBtn">हटाएँ</button><button class="secondary small" onclick="goHome()">← वापस</button></div>
+</div>
+<div class="panel">
+<h2 id="editorHeading">➕ नई सामग्री जोड़ें</h2>
+<label for="entryType">सामग्री का प्रकार</label>
+<select id="entryType"><option>नोट्स</option><option>प्रश्न-उत्तर</option><option>फॉर्मूला</option><option>महत्वपूर्ण प्रश्न</option><option>परिभाषा</option><option>शॉर्ट ट्रिक</option><option>अध्याय</option><option>अन्य</option></select>
+<label for="entryTitle">अध्याय / टॉपिक / प्रश्न का नाम</label><input id="entryTitle" placeholder="जैसे: भारतीय संविधान की प्रस्तावना">
+<label for="entryBody">उत्तर / नोट्स / फॉर्मूला / पूरी जानकारी</label><textarea id="entryBody" placeholder="अपनी सामग्री यहाँ लिखें..."></textarea>
+<div class="row" style="margin-top:10px"><button id="saveEntryBtn">सेव करें</button><button class="secondary" id="resetEditorBtn">नया लिखें</button></div>
+<input type="hidden" id="editingEntryId">
+<p class="muted">सेव की गई सामग्री नीचे दिखेगी। बाद में बदलें या हटाएँ।</p>
+</div>
+<div class="panel">
+<div class="row"><h2 style="flex:1">📖 इस विभाग की सामग्री</h2><input id="insideSearch" style="max-width:250px" placeholder="इस विभाग में खोजें"></div>
+<div id="entryList"></div>
+</div>
+</section>
+<section id="allView" class="hidden"><div class="row"><h2 style="flex:1">📝 सभी नोट्स</h2><button class="secondary fit" onclick="goHome()">← वापस</button></div><div id="allEntries"></div></section>
+<section id="searchView" class="hidden"><div class="row"><h2 style="flex:1">🔎 खोज परिणाम</h2><button class="secondary fit" onclick="goHome()">← वापस</button></div><div id="searchResults"></div></section>
+</main>
+<footer>संपूर्ण ज्ञान · आपका अध्ययन, आपकी सामग्री</footer>
+<div id="toast" role="status"></div>
+<script>
+const START=[
+["कक्षा 6","NCERT / बोर्ड के सभी विषय"],["कक्षा 7","NCERT / बोर्ड के सभी विषय"],["कक्षा 8","NCERT / बोर्ड के सभी विषय"],
+["कक्षा 9","NCERT / बोर्ड के सभी विषय"],["कक्षा 10","NCERT / बोर्ड के सभी विषय"],["कक्षा 11","सभी विषय और स्ट्रीम"],["कक्षा 12","सभी विषय और स्ट्रीम"],
+["SSC","CGL, CHSL, GD, MTS, CPO"],["रेलवे","NTPC, Group D, ALP, Technician, JE, RPF"],
+["पॉलिटेक्निक बोर्ड","BTEUP, सभी ब्रांच और सेमेस्टर"],["अग्निवीर एवं रक्षा","Army, Navy, Air Force"],["UPSSSC एवं UP परीक्षा","PET, लेखपाल, VDO आदि"],
+["पुलिस एवं सुरक्षा","Constable, SI और अन्य"],["बैंकिंग","IBPS, SBI, Clerk, PO"],["UPSC एवं PCS","IAS, IPS, राज्य PCS"],
+["रीजनिंग","Verbal, Non-Verbal, तार्किक क्षमता"],["गणित","अंकगणित, बीजगणित, त्रिकोणमिति, ज्यामिति"],
+["फॉर्मूला बैंक","गणित, भौतिकी, रसायन"],["GK और GS","सामान्य ज्ञान और सामान्य अध्ययन"],["करेंट अफेयर्स","राष्ट्रीय, अंतरराष्ट्रीय, खेल, पुरस्कार"],
+["भूगोल","भारत और विश्व"],["इतिहास","प्राचीन, मध्यकालीन, आधुनिक, स्वतंत्रता आंदोलन"],
+["भारतीय राजव्यवस्था","संविधान, संसद, शासन"],["अर्थव्यवस्था","भारतीय अर्थव्यवस्था"],["सामान्य विज्ञान","भौतिकी, रसायन, जीवविज्ञान"],
+["कंप्यूटर","बेसिक, इंटरनेट, MS Office"],["हिंदी","व्याकरण और साहित्य"],["अंग्रेजी","Grammar, Vocabulary"],["इंजीनियरिंग विषय","Electrical और अन्य तकनीकी विषय"],["मेरे नोट्स","मेरी निजी अध्ययन सामग्री"]
+];
+const KEY="sampoornaGyanPWA_v1";
+const $=id=>document.getElementById(id);
+const uid=()=> "id"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let data=loadData(),activeId=null,deferredInstall=null;
+function loadData(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.categories)&&Array.isArray(x.entries))return x}catch(e){}return {categories:START.map(([name,desc])=>({id:uid(),name,desc})),entries:[]}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){notify("स्टोरेज भर गया है। बैकअप लें या कुछ सामग्री हटाएँ।");return false}}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function notify(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(window._toast);window._toast=setTimeout(()=>$("toast").style.display="none",2500)}
+function view(id){["homeView","categoryView","allView","searchView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function goHome(){activeId=null;view("homeView");$("globalSearch").value="";renderCategories()}
+function renderCategories(){$("categoryGrid").innerHTML=data.categories.map(c=>{const n=data.entries.filter(e=>e.categoryId===c.id).length;return `<button class="tile" data-open="${c.id}"><strong>${esc(c.name)}</strong><span>${esc(c.desc||"अपनी सामग्री जोड़ें")}</span><span>📄 ${n} सामग्री</span></button>`}).join("");$("categoryCount").textContent="कुल विभाग: "+data.categories.length}
+$("categoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openCategory(b.dataset.open)});
+function addCategory(){const el=$("newCategoryName"),name=el.value.trim();if(!name)return notify("पहले विभाग का नाम लिखें");if(data.categories.some(c=>c.name.toLowerCase()===name.toLowerCase()))return notify("यह विभाग पहले से है");data.categories.push({id:uid(),name,desc:"आपका बनाया हुआ विभाग"});persist();el.value="";renderCategories();notify("नया विभाग बन गया")}
+function openCategory(id){activeId=id;const c=data.categories.find(x=>x.id===id);if(!c)return goHome();view("categoryView");$("currentCategoryName").textContent=c.name;$("insideSearch").value="";resetEditor();renderEntries();scrollTo(0,0)}
+function renameCategory(){const c=data.categories.find(x=>x.id===activeId);if(!c)return;let n=prompt("विभाग का नया नाम:",c.name);if(n===null)return;n=n.trim();if(!n)return notify("नाम खाली नहीं हो सकता");c.name=n;persist();$("currentCategoryName").textContent=n;renderCategories();notify("विभाग का नाम अपडेट हो गया")}
+function removeCategory(){const c=data.categories.find(x=>x.id===activeId);if(!c||!confirm(`"${c.name}" और उसकी सभी सामग्री हट जाएगी। जारी रखें?`))return;data.categories=data.categories.filter(x=>x.id!==activeId);data.entries=data.entries.filter(e=>e.categoryId!==activeId);persist();notify("विभाग हटा दिया गया");goHome()}
+function resetEditor(){$("entryTitle").value="";$("entryBody").value="";$("editingEntryId").value="";$("entryType").value="नोट्स";$("editorHeading").textContent="➕ नई सामग्री जोड़ें"}
+function saveEntry(){const title=$("entryTitle").value.trim(),body=$("entryBody").value.trim(),id=$("editingEntryId").value,type=$("entryType").value;if(!title||!body)return notify("शीर्षक और जानकारी दोनों भरें");if(id){const e=data.entries.find(x=>x.id===id);if(!e)return notify("सामग्री नहीं मिली");Object.assign(e,{title,body,type,updated:new Date().toISOString()})}else data.entries.push({id:uid(),categoryId:activeId,title,body,type,created:new Date().toISOString()});if(persist()){resetEditor();renderEntries();renderCategories();notify("सामग्री सेव हो गई")}}
+function editEntry(id){const e=data.entries.find(x=>x.id===id);if(!e)return;if(e.categoryId!==activeId){openCategory(e.categoryId)}$("entryTitle").value=e.title;$("entryBody").value=e.body;$("entryType").value=e.type||"नोट्स";$("editingEntryId").value=id;$("editorHeading").textContent="✏️ सामग्री अपडेट करें";scrollTo({top:0,behavior:"smooth"})}
+function deleteEntry(id){if(!confirm("क्या यह सामग्री हटानी है?"))return;data.entries=data.entries.filter(e=>e.id!==id);persist();renderEntries();renderCategories();if(!$("allView").classList.contains("hidden"))showAllEntries();notify("सामग्री हटा दी गई")}
+function card(e){const c=data.categories.find(x=>x.id===e.categoryId);return `<article class="entry"><span class="pill">${esc(e.type||"नोट्स")} · ${esc(c?.name||"विभाग")}</span><h3>${esc(e.title)}</h3><p>${esc(e.body)}</p><div class="actions"><button class="small" data-edit="${e.id}">बदलें</button><button class="small danger" data-delete="${e.id}">हटाएँ</button><button class="small secondary" data-copy="${e.id}">कॉपी करें</button></div></article>`}
+function renderEntries(){const q=$("insideSearch").value.trim().toLowerCase(),list=data.entries.filter(e=>e.categoryId===activeId&&(!q||(e.title+" "+e.body+" "+e.type).toLowerCase().includes(q)));$("entryList").innerHTML=list.length?list.map(card).join(""):"<p class='muted'>अभी सामग्री नहीं है। ऊपर फॉर्म भरकर पहली सामग्री जोड़ें।</p>"}
+function showAllEntries(){view("allView");const list=[...data.entries].reverse();$("allEntries").innerHTML=list.length?list.map(card).join(""):"<p class='muted'>अभी कोई नोट्स सेव नहीं हैं।</p>"}
+function globalSearch(){const q=$("globalSearch").value.trim().toLowerCase();if(!q){goHome();return}view("searchView");const list=data.entries.filter(e=>(e.title+" "+e.body+" "+e.type).toLowerCase().includes(q));$("searchResults").innerHTML=list.length?list.map(card).join(""):"<p class='muted'>कोई सामग्री नहीं मिली।</p>"}
+document.addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]"),copy=e.target.closest("[data-copy]");if(edit)editEntry(edit.dataset.edit);if(del)deleteEntry(del.dataset.delete);if(copy){const x=data.entries.find(e=>e.id===copy.dataset.copy);if(x)navigator.clipboard?.writeText(x.title+"\n\n"+x.body).then(()=>notify("कॉपी हो गया")).catch(()=>notify("कॉपी नहीं हो पाया"))}});
+function exportBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Sampoorna-Gyan-Backup.json";a.click();URL.revokeObjectURL(url);notify("बैकअप डाउनलोड हो रहा है")}
+function importBackup(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.categories)||!Array.isArray(d.entries))throw Error();if(!confirm("बैकअप आयात करने से मौजूदा डेटा बदल जाएगा। जारी रखें?"))return;data=d;persist();goHome();notify("बैकअप आयात हो गया")}catch(e){alert("यह सही संपूर्ण ज्ञान बैकअप फाइल नहीं है।")}};r.readAsText(file)}
+$("addCategoryBtn").onclick=addCategory;$("saveEntryBtn").onclick=saveEntry;$("resetEditorBtn").onclick=resetEditor;$("renameBtn").onclick=renameCategory;$("removeBtn").onclick=removeCategory;$("allNotesBtn").onclick=showAllEntries;$("insideSearch").addEventListener("input",renderEntries);$("globalSearch").addEventListener("input",globalSearch);$("importFile").addEventListener("change",e=>{importBackup(e.target.files[0]);e.target.value=""});
+renderCategories();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBanner").style.display="block"});
+$("installBtn").onclick=async()=>{if(!deferredInstall){notify("Chrome मेनू से 'Install app' या 'Add to Home screen' चुनें।");return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBanner").style.display="none"};
+</script>
+</body></html>
